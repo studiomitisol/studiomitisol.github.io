@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitisol, hospitality photography by Réka & Dávid</title>
+<meta name="description" content="Photography and moody b-roll for hotels and lodges, shot by two people who stay as guests.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mitisol, hospitality photography">
+<meta property="og:description" content="Photography and moody b-roll for hotels and lodges, shot by two people who stay as guests.">
+<link rel="canonical" href="https://studiomitisol.github.io/">
+<meta property="og:url" content="https://studiomitisol.github.io/">
+<meta property="og:image" content="https://studiomitisol.github.io/mitisol/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2B1A14">
+<link rel="icon" href="mitisol/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="mitisol/icon-180.png">
+<link rel="preload" href="mitisol/font/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="mitisol/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;src:url(mitisol/font/newsreader.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(mitisol/font/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* Három szín: világos homok, kávé (szöveg), terrakotta (logó és záró sáv). Sehol nincs lekerekítés. */
+:root{
+  color-scheme:light;
+  --paper:#FAF6EF; --sand:#F3EADD; --ink:#2B1A14; --clay:#9F4A2D;
+  --mute:#75625A; --rule:rgba(43,26,20,.17);
+  --serif:Newsreader,"Times New Roman",serif; --k:.92; --ls:-.012em; --sans:Archivo,Helvetica,Arial,sans-serif;
+  --edge:clamp(20px,3.4vw,52px); --gap:clamp(12px,1.7vw,24px); --sec:clamp(96px,11vw,176px);
+}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:360 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0;font-weight:inherit}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+
+.serif{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:var(--ls);text-wrap:balance}
+.xl{font-size:calc(clamp(46px,6vw,88px)*var(--k));line-height:1.02}
+.l{font-size:calc(clamp(36px,4vw,58px)*var(--k));line-height:1.06}
+.m{font-size:calc(clamp(28px,2.5vw,36px)*var(--k));line-height:1.16}
+.s{font-size:calc(clamp(24px,1.9vw,28px)*var(--k));line-height:1.2}
+.cap{font:420 12px/1.5 var(--sans);letter-spacing:.19em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--edge)}
+.sec{padding-block:var(--sec)}
+.sec+.sec{padding-top:0}
+.mid{text-align:center}
+.top{margin-bottom:clamp(40px,4.6vw,72px);text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,104px)}
+.lnk{border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s}
+.lnk:hover{opacity:.62}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:1px solid currentColor;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.logo{display:block;flex:none;height:92px;width:calc(92px*1.6147)}
+.skip{position:absolute;left:-999px;z-index:9;background:var(--paper);color:var(--ink);padding:14px 22px}
+.skip:focus{left:0}
+
+/* fejléc: a borítón ül, minden oldalon ugyanaz */
+.bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;padding:32px var(--edge);color:var(--paper)}
+.bar .r{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px);margin-top:36px}
+#nav{position:static;inset:auto;display:flex;gap:clamp(20px,2.6vw,40px);width:auto;height:auto;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible}
+.bar a.cap,.bar button{padding-block:12px;transition:opacity .2s}
+.bar a.cap:hover,.bar button:hover{opacity:.62}
+.lang{display:flex;gap:16px}
+.lang button{min-width:24px;opacity:.6}
+.lang [aria-pressed=true]{opacity:1}
+#menu{display:none}
+
+/* borító */
+.cover{position:relative;height:100svh;min-height:600px;background:var(--ink);color:var(--paper);overflow:hidden}
+.cover picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.cover picture.on{opacity:1}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,17,12,.74),rgba(30,17,12,.5) 14%,rgba(30,17,12,.12) 36%,rgba(30,17,12,.1) 58%,rgba(30,17,12,.72));pointer-events:none}
+.foot{position:absolute;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:24px;padding:0 var(--edge) 40px}
+.foot>:nth-child(2){text-align:center}
+.foot>:nth-child(3){text-align:right}
+.foot .s{display:table;margin-top:12px}
+.foot>:nth-child(3) .s{margin-left:auto}
+.foot .down{display:inline-grid;justify-items:center;gap:14px}
+.foot .now{position:relative;display:table}
+.foot .now+*{margin-top:12px}
+#pause{position:absolute;left:100%;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;opacity:.8}
+
+.say{padding-block:clamp(112px,13vw,208px)}
+.say p{max-width:33em;margin:30px auto 0;font-size:18px}
+
+/* négy egyforma képkocka, egy sorban */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.tiles a{position:relative;display:block;container-type:inline-size;color:var(--paper);background:var(--ink);overflow:hidden}
+.tiles a>img{width:100%;height:auto;opacity:.58;transition:opacity .5s}
+.tiles a:hover>img{opacity:.76}
+.tiles a::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 78% 34% at 50% 50%,rgba(30,17,12,.5),rgba(30,17,12,0))}
+/* hotellogók: a --w a szélesség a kép szélességéhez mérve, szemre egyforma súlyra állítva */
+.tiles .lg{justify-self:center;width:calc(var(--w)*1cqw);max-width:calc(var(--w)*3.6px);height:auto}
+.tiles span{position:absolute;inset:0;z-index:2;display:grid;place-content:center}
+
+/* lenyitható sorok: szolgáltatások és kérdések ugyanazzal az elemmel */
+details{border-top:1px solid var(--rule)}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,104px);align-items:start;padding-block:36px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{display:flex;align-items:baseline;gap:16px}
+summary h3::after{content:"+";font:300 22px/1 var(--sans);color:var(--mute)}
+[open]>summary h3::after{content:"\2212"}
+summary p{padding-top:6px;max-width:34em}
+.in{padding-bottom:48px}
+.in .cap{margin-bottom:14px}
+.in li{padding-block:11px;border-top:1px solid var(--rule)}
+.in li:last-child{border-bottom:1px solid var(--rule)}
+.in p{max-width:34em}
+.in .btn{margin-top:30px}
+.faq summary{grid-template-columns:1fr;padding-block:26px}
+.faq .in{padding-bottom:34px}
+.faq .in p,.faq .in ol{max-width:44em}
+.faq{max-width:920px;margin-inline:auto}
+.after{margin-top:clamp(56px,6vw,88px);text-align:center}
+.after .btn{margin-top:32px}
+
+/* videók */
+.clips{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:var(--gap)}
+.clips figure{position:relative;aspect-ratio:9/16;background:var(--sand);overflow:hidden}
+.clips video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* vélemények: hotel, kilenc kép, idézet együtt */
+.tm{display:flex;gap:64px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tm::-webkit-scrollbar{display:none}
+.tm>figure{flex:0 0 100%;scroll-snap-align:start;align-items:center}
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1vw,16px)}
+.nine img{width:100%;height:auto;aspect-ratio:1;background:var(--sand)}
+.tm h3 span{color:var(--mute)}
+.tm blockquote .m{margin-top:28px}
+.tm blockquote p+p{margin-top:22px}
+.tm figcaption{margin-top:28px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:clamp(32px,4vw,56px)}
+.ctl button,#lb button{display:grid;place-items:center;width:48px;height:48px;transition:opacity .2s}
+.ctl button:hover,#lb button:hover{opacity:.55}
+.ctl span{min-width:4em;text-align:center}
+
+.about{align-items:center}
+.about img{width:100%;height:auto;background:var(--sand)}
+.about p{margin-top:20px;max-width:34em}
+.about h2+p{margin-top:28px}
+
+/* záró sáv: kapcsolat és lábléc */
+.end{background:var(--clay);color:var(--paper)}
+.end .btn:hover{background:var(--paper);color:var(--clay);border-color:var(--paper)}
+.end .mail{display:inline-block;margin-top:26px;font-size:calc(clamp(32px,5.6vw,80px)*var(--k))}
+.end .mail:hover{opacity:.72}
+.end .top p:last-child{margin-top:24px}
+form{max-width:920px;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,5vw,72px)}
+.w{grid-column:1/-1}
+label{display:block}
+input,select,textarea{display:block;width:100%;height:52px;margin:0;padding:0;border:0;border-bottom:1px solid rgba(250,246,239,.6);background:transparent;font-size:18px;line-height:28px;appearance:none;-webkit-appearance:none;outline-offset:6px}
+input:hover,select:hover,textarea:hover,input:focus,select:focus,textarea:focus{border-color:var(--paper)}
+select{padding-right:32px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23FAF6EF' stroke-width='1.2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0 center}
+option{color:var(--ink);background:var(--paper)}
+textarea{height:auto;padding-block:12px;resize:none;field-sizing:content;min-height:108px}
+.send{text-align:center}
+.send p{margin-top:20px}
+footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:32px;padding:0 var(--edge) 40px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:48px}
+footer nav+nav{justify-content:flex-end}
+footer a.cap:hover{opacity:.72}
+
+/* projektoldal */
+.pcover{height:88svh}
+.pcover .c{position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:20px;text-align:center;padding:100px var(--edge) 0}
+#jT:focus{outline:0}
+@media (max-aspect-ratio:1/1){#slides img{object-position:var(--x,50%) 50%}}
+.tiles a:first-child::before{background:radial-gradient(ellipse 88% 32% at 50% 50%,rgba(30,17,12,.8),rgba(30,17,12,0))}
+.pcover .c span{display:block}
+.pcover picture{opacity:1}
+.pcover img{opacity:.68}
+.brief h2{margin-bottom:22px}
+.brief p{max-width:34em}
+.gal{display:grid;gap:var(--gap);padding-bottom:var(--sec)}
+.gal>div{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
+.gal img{width:100%;height:auto;background:var(--sand);transition:opacity .3s}
+.gal a:hover img{opacity:.86}
+.quote .m{max-width:26em;margin-inline:auto}
+.quote figcaption{margin-top:28px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.pn a{display:grid;gap:10px;justify-items:center;padding:52px var(--edge);text-align:center;transition:background .2s}
+.pn a+a{border-left:1px solid var(--rule)}
+.pn a:hover{background:var(--sand)}
+
+/* nagyított kép */
+#lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--paper);overscroll-behavior:contain}
+#lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#lb>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px var(--edge)}
+#lb>div>div{display:flex;gap:8px}
+#lb>div>:last-child{justify-self:end}
+#lb img{width:100%;height:100%;object-fit:contain;padding:0 var(--edge) 28px}
+
+@media(max-width:900px){
+  .two,summary{grid-template-columns:1fr}
+  summary{padding-block:28px;row-gap:12px}
+  summary h3{justify-content:space-between}
+  summary p{padding-top:0}
+  .in{gap:32px;padding-bottom:40px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clips{grid-template-columns:repeat(var(--cm,2),minmax(0,1fr))}
+  .tm{align-items:flex-start;transition:height .35s}
+  .tm>figure{align-items:start;align-content:start}
+  footer{grid-template-columns:1fr;justify-items:center;text-align:center;gap:28px;padding-bottom:48px}
+  footer nav,footer nav+nav{margin:0;justify-content:center}
+}
+@media(max-width:760px){
+  .bar{padding-block:22px}
+  #menu{display:block}
+  .bar .r{gap:20px}
+  #nav{display:none;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;background:var(--paper);color:var(--ink)}
+  #nav:popover-open{display:grid;place-content:center;justify-items:center;gap:22px}
+  #nav a.cap{font:400 calc(40px*var(--k))/1.1 var(--serif);letter-spacing:0;text-transform:none;padding:4px}
+  #x{display:block;margin-top:28px;padding:14px}
+  .foot{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;padding-bottom:30px}
+  .foot>*,.foot>:nth-child(3){text-align:center}
+  .foot .s,.foot>:nth-child(3) .s{margin:8px auto 0}
+  .foot .now{margin-inline:auto}
+  .foot>:nth-child(2){order:3}
+  .cover::after{background:linear-gradient(to bottom,rgba(30,17,12,.72),rgba(30,17,12,.5) 14%,rgba(30,17,12,.08) 32%,rgba(30,17,12,.12) 48%,rgba(30,17,12,.8))}
+  .pcover{height:80svh}
+  form{grid-template-columns:1fr;gap:34px}
+  .pn a{padding:36px 14px}
+}
+@media(min-width:761px){#x{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 678.2 420.0"><g fill="currentColor"><path fill-rule="evenodd" d="M0 0H280V420H0ZM202 280C202 313.64 175.21 341.02 141.8 341.97V416.4H276.4V262.21L201.6 272.96C201.87 275.27 202 277.62 202 280ZM3.6 262.21V416.4H138.2V341.97C104.79 341.02 78 313.64 78 280C78 277.62 78.13 275.27 78.4 272.96ZM3.6 3.6V64.43L108 226.88C112 224.47 116.29 222.5 120.81 221.03L56.97 3.6ZM276.4 64.43V3.6H223.03L159.19 221.03C163.71 222.5 168 224.47 172 226.88ZM138.2 3.6H60.72L124.26 220.01C128.73 218.85 133.4 218.16 138.2 218.03ZM219.28 3.6H141.8V218.03C146.6 218.16 151.27 218.85 155.74 220.01ZM198.4 280C198.4 247.75 172.25 221.6 140 221.6C107.75 221.6 81.6 247.75 81.6 280ZM276.4 159.43V71.09L175.02 228.83C178.91 231.5 182.48 234.6 185.66 238.06ZM3.6 71.09V159.43L94.34 238.06C97.52 234.6 101.09 231.5 104.98 228.83ZM3.6 164.19V215.73L84.36 252.61C86.45 248.37 89.02 244.4 91.98 240.77ZM276.4 215.73V164.19L188.02 240.77C190.98 244.4 193.55 248.37 195.64 252.61ZM3.6 219.69V258.57L78.9 269.4C79.71 264.69 81.06 260.17 82.86 255.89ZM276.4 258.57V219.69L197.14 255.89C198.94 260.17 200.29 264.69 201.1 269.4Z"/><path fill-rule="nonzero" d="M342.2 237.9H338.1V280H340.8V245.7H341L359.6 280.7H360.7L379.7 245.9H379.9V280H385.4V237.9H381.2L361.7 274H361.5ZM414.2 237.9V280H419.7V237.9ZM464.1 280V241.2H480.2V237.9H442.5V241.2H458.6V280ZM503.1 237.9V280H508.5V237.9ZM532.4 269.4Q532.5 271.9 533.8 274Q535 276.2 537.1 277.6Q539.3 279.1 542.1 279.9Q545 280.7 548.5 280.7Q551.9 280.7 554.7 279.9Q557.5 279 559.5 277.5Q561.5 275.9 562.6 273.7Q563.7 271.5 563.7 268.8Q563.7 265 561.8 262.7Q559.9 260.3 557.1 258.7Q554.3 257.1 551.1 256Q547.8 254.9 545 253.7Q542.2 252.5 540.3 251Q538.5 249.4 538.5 246.8Q538.5 245.4 539.1 244.1Q539.7 242.9 541 241.9Q542.2 241 544 240.4Q545.8 239.8 548.2 239.8Q552.1 239.8 554.8 241.5Q557.5 243.2 558 246.7H562.1Q561.7 244.5 560.5 242.7Q559.2 240.9 557.3 239.7Q555.4 238.5 552.9 237.8Q550.5 237.2 547.8 237.2Q545.1 237.2 542.6 237.9Q540.1 238.6 538.2 240Q536.3 241.4 535.2 243.5Q534.1 245.6 534.1 248.3Q534.1 251.9 535.9 254Q537.7 256.2 540.4 257.6Q543.2 259.1 546.3 260.1Q549.5 261.1 552.3 262.4Q555 263.7 556.8 265.6Q558.6 267.4 558.6 270.6Q558.6 274.5 555.8 276.3Q552.9 278.1 548.2 278.1Q544.4 278.1 542.1 277.1Q539.8 276.1 538.6 274.7Q537.4 273.3 537 271.9Q536.5 270.4 536.5 269.4ZM582.8 259Q582.8 262.3 584.1 266.1Q585.4 270 588.1 273.2Q590.9 276.5 595.2 278.6Q599.4 280.7 605.4 280.7Q609.4 280.7 612.7 279.7Q616 278.7 618.6 277.1Q621.2 275.4 623.1 273.2Q625 271 626.3 268.5Q627.5 266.1 628.1 263.6Q628.8 261.2 628.8 259Q628.8 255.6 627.4 251.8Q626 248 623.1 244.7Q620.2 241.5 615.8 239.3Q611.4 237.2 605.4 237.2Q599.4 237.2 595.2 239.3Q590.9 241.4 588.1 244.6Q585.4 247.8 584.1 251.7Q582.8 255.5 582.8 259ZM588.7 259Q588.7 254.8 590 251.2Q591.3 247.7 593.5 245.2Q595.8 242.7 598.8 241.3Q601.9 239.8 605.5 239.8Q609 239.8 612.2 241.3Q615.4 242.7 617.7 245.2Q620.1 247.7 621.5 251.2Q622.9 254.8 622.9 259Q622.9 263.2 621.5 266.7Q620.1 270.2 617.7 272.7Q615.4 275.3 612.2 276.7Q609 278.1 605.5 278.1Q601.9 278.1 598.8 276.7Q595.8 275.3 593.5 272.7Q591.3 270.2 590 266.7Q588.7 263.2 588.7 259ZM651 280V237.9H656.5V276.7H678.2V280Z"/></g></symbol></svg>
+<a class="skip cap" href="#content" data-t="skip">Skip to content</a>
+
+<header class="bar">
+  <a href="#top" aria-label="Mitisol"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></a>
+  <div class="r">
+    <nav id="nav" popover aria-label="Main">
+      <a class="cap" href="#work" data-t="n1">Projects</a>
+      <a class="cap" href="#services" data-t="n2">Services</a>
+      <a class="cap" href="#about" data-t="n3">About</a>
+      <a class="cap" href="#contact" data-t="n4">Contact</a>
+      <button type="button" id="x" class="cap" popovertarget="nav" popovertargetaction="hide" data-t="close">Close</button>
+    </nav>
+    <div class="lang"><button type="button" class="cap" data-lang="en" aria-pressed="true" aria-label="EN, English">EN</button><button type="button" class="cap" data-lang="es" aria-pressed="false" aria-label="ES, español">ES</button></div>
+    <button type="button" id="menu" class="cap" popovertarget="nav" data-t="menu">Menu</button>
+  </div>
+</header>
+
+<main id="content">
+<div id="home">
+
+<section class="cover" id="top" aria-label="Mitisol">
+  <div id="slides">
+    <picture class="on">
+      <source media="(max-aspect-ratio:1/1)" srcset="mitisol/img/ds-19-480.webp 480w, mitisol/img/ds-19-800.webp 800w, mitisol/img/ds-19-1200.webp 1200w" sizes="100vw">
+      <img src="mitisol/img/ds-12-1440.webp" srcset="mitisol/img/ds-12-960.webp 960w, mitisol/img/ds-12-1440.webp 1440w, mitisol/img/ds-12-2000.webp 2000w" sizes="100vw" width="2000" height="1333" fetchpriority="high" alt="A guest in a white robe opens the curtains onto snow-capped mountains" data-a="a.ds">
+    </picture>
+  </div>
+  <div class="foot">
+    <div><p class="cap now"><span data-t="v.l">Hospitality photography</span><button type="button" id="pause"></button></p><a class="serif s lnk" id="slideLink" href="#work/destino-sur">Destino Sur Hotel &amp; Spa</a></div>
+    <div><a class="cap down" href="#work"><span data-t="v.c">See our work</span><svg width="11" height="22" viewBox="0 0 11 22" fill="none" stroke="currentColor" aria-hidden="true"><path d="M5.5 0v21M1 16.5l4.5 4.5 4.5-4.5"/></svg></a></div>
+    <div><p class="cap" data-t="v.r">Let's work together</p><a class="serif s lnk" href="mailto:studiomitisol@gmail.com">studiomitisol@gmail.com</a></div>
+  </div>
+</section>
+
+<section class="say wrap mid">
+  <h1 class="serif xl"><span data-t="h1">Your place,</span><br><span data-t="h1b">the way it feels.</span></h1>
+  <p data-t="sub">Photography and moody b-roll for hotels and lodges, shot by two people who stay as guests.</p>
+</section>
+
+<section class="wrap" id="work" style="padding-bottom:var(--sec)">
+  <h2 class="cap top" data-t="w.h">Selected projects</h2>
+  <div class="tiles">
+    <a href="#work/park-hyatt-mendoza"><img src="mitisol/img/ph-02-800.webp" srcset="mitisol/img/ph-02-480.webp 480w, mitisol/img/ph-02-800.webp 800w" sizes="(max-width:900px) 48vw, 24vw" width="1333" height="2000" loading="lazy" decoding="async" alt=""><span><img class="lg" src="mitisol/logo/ph.webp" width="760" height="180" style="--w:84" loading="lazy" decoding="async" alt="Park Hyatt Mendoza"></span></a>
+    <a href="#work/destino-sur"><img src="mitisol/img/ds-21-800.webp" srcset="mitisol/img/ds-21-480.webp 480w, mitisol/img/ds-21-800.webp 800w" sizes="(max-width:900px) 48vw, 24vw" width="1333" height="2000" loading="lazy" decoding="async" alt=""><span><img class="lg" src="mitisol/logo/ds.webp" width="569" height="364" style="--w:55" loading="lazy" decoding="async" alt="Destino Sur Hotel &amp; Spa, El Chaltén"></span></a>
+    <a href="#work/sheraton-bariloche"><img src="mitisol/img/sh-18-800.webp" srcset="mitisol/img/sh-18-480.webp 480w, mitisol/img/sh-18-800.webp 800w" sizes="(max-width:900px) 48vw, 24vw" width="1333" height="2000" loading="lazy" decoding="async" alt=""><span><img class="lg" src="mitisol/logo/sh.webp" width="583" height="335" style="--w:55" loading="lazy" decoding="async" alt="Sheraton Bariloche"></span></a>
+    <a href="#work/el-pilar"><img src="mitisol/img/ep-01-800.webp" srcset="mitisol/img/ep-01-480.webp 480w, mitisol/img/ep-01-800.webp 800w" sizes="(max-width:900px) 48vw, 24vw" width="1333" height="2000" loading="lazy" decoding="async" alt=""><span><img class="lg" src="mitisol/logo/ep.webp" width="509" height="206" style="--w:55" loading="lazy" decoding="async" alt="Hostería El Pilar, El Chaltén"></span></a>
+  </div>
+</section>
+
+<section class="wrap" id="services" style="padding-bottom:var(--sec)">
+  <h2 class="cap top" data-t="s.h">What we create</h2>
+  <div>
+    <details open>
+      <summary><h3 class="serif l" data-t="s.1">Lifestyle photography</h3><p data-t="s.1p">A full image library of the stay: rooms in use, the spa, food and drink, the spaces where guests spend their evenings, the small details, and the building in its landscape. We appear in the photos ourselves, so there are no models to hire.</p></summary>
+      <div class="two in">
+        <div><p class="cap mute" data-t="get">What you get</p><ul><li data-t="s.1a">A shot list we write together before we arrive</li><li data-t="s.1b">Horizontal and vertical versions of the key scenes</li><li data-t="s.1c">Natural light and one consistent edit</li><li data-t="s.1d">The finished gallery within two weeks</li></ul></div>
+        <div><p class="cap mute" data-t="fit">Good for</p><p data-t="s.1f">Hotels whose photos show empty rooms or a place that has changed since the last shoot, that are planning a seasonal social media campaign, or that simply want to stay up to date and reach more people. The images are ready for your website, booking platforms and social media.</p><a class="btn cap" href="#contact" data-need="Lifestyle photography" data-t="ask1">Ask about a photo shoot</a></div>
+      </div>
+    </details>
+    <details>
+      <summary><h3 class="serif l" data-t="s.2">Moody b-roll</h3><p data-t="s.2p">Short, quiet clips: steam from a cup, curtains in the wind, light moving across a room. They loop at the top of a homepage, sit between photos on a booking page, or fill the gaps in a reel.</p></summary>
+      <div class="two in">
+        <div><p class="cap mute" data-t="get">What you get</p><ul><li data-t="s.2a">Clips filmed during the same stay as the photos</li><li data-t="s.2b">Colours that match your images</li><li data-t="s.2c">Vertical or horizontal, whichever you need</li></ul></div>
+        <div><p class="cap mute" data-t="fit">Good for</p><p data-t="s.2f">A website that opens with movement, and social channels that always need something new.</p><a class="btn cap" href="#contact" data-need="Moody b-roll" data-t="ask2">Ask about b-roll</a></div>
+      </div>
+    </details>
+    <details>
+      <summary><h3 class="serif l" data-t="s.3">Edited videos</h3><p data-t="s.3p">Finished pieces, cut and colour-graded: a reel of 15 to 30 seconds, or a longer film of 60 to 90 seconds that walks a guest through a day at your place.</p></summary>
+      <div class="two in">
+        <div><p class="cap mute" data-t="get">What you get</p><ul><li data-t="s.3a">One finished video, ready to publish</li><li data-t="s.3b">Footage from your own property, filmed on site</li><li data-t="s.3c">A format that fits your website or your social channels</li></ul></div>
+        <div><p class="cap mute" data-t="fit">Good for</p><p data-t="s.3f">Opening a season, launching a restaurant or showing a space you have just renovated.</p><a class="btn cap" href="#contact" data-need="Edited videos" data-t="ask3">Ask about a video</a></div>
+      </div>
+    </details>
+    <details>
+      <summary><h3 class="serif l" data-t="s.4">Website review</h3><p data-t="s.4p">Réka is a senior product designer. She goes through your website and booking flow the way a guest would, on a phone and on a computer, and shows you what's holding bookings back.</p></summary>
+      <div class="two in">
+        <div><p class="cap mute" data-t="get">What you get</p><ul><li data-t="s.4a">A written report with the biggest issues first</li><li data-t="s.4b">Recommendations sorted by effort, from quick wins to bigger rebuilds</li><li data-t="s.4c">Done remotely, with a shoot or on its own</li></ul></div>
+        <div><p class="cap mute" data-t="fit">Good for</p><p><span data-t="s.4f">Hotels with plenty of visitors on their website and too few direct bookings.</span> <a class="lnk" href="https://www.linkedin.com/in/rekaalmay" data-t="s.4l">Réka on LinkedIn</a></p><a class="btn cap" href="#contact" data-need="Website review" data-t="ask4">Ask about a review</a></div>
+      </div>
+    </details>
+  </div>
+  <div class="after"><p class="serif m" data-t="s.q">Every project is planned and quoted for your property.</p><a class="btn cap" href="#contact" data-t="s.b">Get in touch</a></div>
+</section>
+
+<section class="wrap" id="film" style="padding-bottom:var(--sec)">
+  <h2 class="cap top" data-t="f.h">Selected clips</h2>
+  <div class="clips" id="clips"></div>
+  <div class="ctl" id="clipCtl"><button type="button" id="toggle" class="cap" style="width:auto"></button></div>
+</section>
+
+<section class="wrap" id="reviews" style="padding-bottom:var(--sec)">
+  <h2 class="cap top" data-t="r.h">From our hosts</h2>
+  <div class="tm" id="tm" tabindex="0" role="region" aria-label="Reviews">
+    <figure class="two"><div class="nine" data-nine="ds"></div><div><h3 class="serif l">Destino Sur, <span>El Chaltén</span></h3><blockquote><p class="serif m" data-t="r.1">“Réka and Dávid were one of the best collaborations we've had at the hotel.</p><p data-t="r.1p">Professional and attentive, they understood perfectly what we needed. The images they delivered were truly excellent. We would happily host them again and we recommend them.”</p></blockquote><figcaption><span class="serif s">Sol</span><br><span class="cap mute" data-t="r.1b">Communications</span></figcaption></div></figure>
+    <figure class="two"><div class="nine" data-nine="az"></div><div><h3 class="serif l">Aizeder, <span>El Chaltén</span></h3><blockquote><p class="serif m" data-t="r.2">“Working with Réka and Dávid was incredibly easy.</p><p data-t="r.2p">They were so kind and respectful of our space, and we absolutely love the final photos! They knew exactly how to work with the natural light and captured the true essence of our little place in the forest. You can feel both the quality of their work and the care they put into everything they delivered. We’re so happy with the result and would recommend them without hesitation.”</p></blockquote><figcaption><span class="serif s">Ayelén</span><br><span class="cap mute" data-t="r.az">Host</span></figcaption></div></figure>
+    <figure class="two"><div class="nine" data-nine="cabin"></div><div><h3 class="serif l">Patagonia Villa, <span>Ushuaia</span></h3><blockquote><p class="serif m" data-t="r.3">“The photography service provided for our cabins and apartments was absolutely spectacular, operating with total autonomy, professionalism, and high efficiency.</p><p data-t="r.3p">It is clear that Réka and Dávid have extensive industry experience, as the final results did not disappoint in the slightest. I completely and wholeheartedly recommend their work to anyone looking to elevate their property listings!”</p></blockquote><figcaption><span class="serif s">Gino</span><br><span class="cap mute" data-t="r.2b">Host</span></figcaption></div></figure>
+  </div>
+  <div class="ctl"><button type="button" data-tm="-1" aria-label="Previous review"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M24 6H1M6 1 1 6l5 5"/></svg></button><span class="cap" id="tmN">1 / 3</span><button type="button" data-tm="1" aria-label="Next review"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6h23M18 1l5 5-5 5"/></svg></button></div>
+</section>
+
+<section class="wrap" id="about" style="padding-bottom:var(--sec)">
+  <div class="two about">
+    <img src="mitisol/img/us-1300.webp" srcset="mitisol/img/us-720.webp 720w, mitisol/img/us-1300.webp 1300w" sizes="(max-width:900px) 92vw, 46vw" width="1300" height="867" loading="lazy" decoding="async" alt="Réka and Dávid at sunrise, with hot air balloons behind them" data-a="a.us">
+    <div>
+      <h2 class="serif l"><span data-t="b.h">Réka and Dávid,</span><br><span data-t="b.h2">guests with a camera.</span></h2>
+      <p data-t="b.1">We're not influencers. We're a Hungarian couple who notice light, texture and small details, and find it hard to switch that off.</p>
+      <p data-t="b.2">Dávid has been a photographer and art director for over 20 years, most recently for the Hungarian space programme. Réka is a senior product designer, so she thinks about where each photo will end up: the top of your homepage, the third image on a booking page, a phone screen.</p>
+      <p data-t="b.3">On site we work quietly and in natural light, and we don't need looking after.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="process" style="padding-bottom:var(--sec)">
+  <h2 class="cap top" data-t="q.h">Good to know</h2>
+  <div class="faq">
+    <details><summary><h3 class="serif s" data-t="q.1">How does a project work?</h3></summary><div class="in"><p data-t="q.1a">It starts with a conversation about the place, its guests and the feeling the photos should carry, followed by a proposal. Once that is agreed, Mitisol prepares a shot list and a rough schedule around the light, the busy hours and other guests. The finished gallery arrives as a Google Drive link within two weeks of the shoot.</p></div></details>
+    <details><summary><h3 class="serif s" data-t="q.2">What does the hotel provide?</h3></summary><div class="in"><p data-t="q.2a">A room for the two photographers during the shoot, access to the spaces on the shot list, and a note of the busy hours.</p></div></details>
+    <details><summary><h3 class="serif s" data-t="q.3">How can the photos be used?</h3></summary><div class="in"><p data-t="q.3a">On the hotel's website, booking platforms and social media, with no time limit. Paid ads, print and exclusive use are agreed separately. The copyright stays with Mitisol, and some images may appear in the Mitisol portfolio, always crediting the hotel.</p></div></details>
+    <details><summary><h3 class="serif s" data-t="q.4">Can a hotel group use its own licence agreement?</h3></summary><div class="in"><p data-t="q.4a">Yes. It should arrive before the shoot. If needed, a short annex lists the images and their usage, so both sides know what is included.</p></div></details>
+    <details><summary><h3 class="serif s" data-t="q.5">When is payment due?</h3></summary><div class="in"><p data-t="q.5a">After delivery. The price is agreed before the shoot and paid once the gallery has arrived.</p></div></details>
+    <details><summary><h3 class="serif s" data-t="q.6">Is drone footage included?</h3></summary><div class="in"><p data-t="q.6a">No. Everything is photographed from where a guest would stand.</p></div></details>
+  </div>
+</section>
+</div>
+
+<div id="project" hidden>
+  <section class="cover pcover"><div id="jP"></div><div class="c"><h1 class="serif xl" id="jT" tabindex="-1"></h1><p class="serif s"><span id="jI"></span></p><p class="cap" id="jL"></p></div></section>
+  <section class="wrap sec two brief">
+    <div><h2 class="serif l" data-t="j.b">The brief</h2><p id="jB"></p></div>
+    <div><h2 class="serif l" data-t="j.a">Our approach</h2><p id="jA"></p></div>
+  </section>
+  <section class="gal wrap" id="jG" aria-label="Photos"></section>
+  <section class="wrap mid quote" id="jQ" style="padding-bottom:var(--sec)" hidden><figure><blockquote class="serif m" id="jQt"></blockquote><figcaption class="cap mute" id="jQb"></figcaption></figure></section>
+  <nav class="pn" aria-label="Projects">
+    <a id="jPrev"><span class="cap mute" data-t="j.p">Previous project</span><span class="serif m"></span></a>
+    <a id="jNext"><span class="cap mute" data-t="j.n">Next project</span><span class="serif m"></span></a>
+  </nav>
+</div>
+</main>
+
+<div class="end">
+  <section class="wrap sec" id="contact">
+    <div class="top"><h2 class="cap" data-t="c.h">Tell us about your property</h2><a class="serif mail" href="mailto:studiomitisol@gmail.com">studiomitisol@gmail.com</a><p data-t="c.p">Write to us directly or leave the details here. We usually reply within a day, in English, Spanish or Hungarian.</p></div>
+    <form id="inq">
+      <label class="cap"><span data-t="c.1">Your name</span><input name="name" id="f-name" autocomplete="name" required></label>
+      <label class="cap"><span data-t="c.2">Property and location</span><input name="place" id="f-place" autocomplete="organization" required></label>
+      <label class="cap"><span data-t="c.3">Preferred dates</span><input name="dates" id="f-dates"></label>
+      <label class="cap"><span data-t="c.4">What do you need?</span><select name="need" id="f-need"><option value="Not sure yet" data-t="c.4n">Not sure yet</option><option value="Lifestyle photography" data-t="s.1">Lifestyle photography</option><option value="Moody b-roll" data-t="s.2">Moody b-roll</option><option value="Edited videos" data-t="s.3">Edited videos</option><option value="Website review" data-t="s.4">Website review</option></select></label>
+      <label class="cap w"><span data-t="c.5">Your message</span><textarea name="msg" id="f-msg"></textarea></label>
+      <div class="w send"><button class="btn cap" data-t="c.s">Send inquiry</button><p data-t="c.n">Opens your email app with the details filled in.</p></div>
+    </form>
+  </section>
+  <footer>
+    <a href="#top" aria-label="Mitisol"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav aria-label="Footer"><a class="cap" href="#work" data-t="n1">Projects</a><a class="cap" href="#services" data-t="n2">Services</a><a class="cap" href="#about" data-t="n3">About</a></nav>
+    <nav aria-label="Instagram"><a class="cap" href="https://instagram.com/studiomitisol">@studiomitisol</a></nav>
+  </footer>
+</div>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <div><span class="cap" id="lbN"></span><div>
+    <button type="button" data-lb="-1" aria-label="Previous photo"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M24 6H1M6 1 1 6l5 5"/></svg></button>
+    <button type="button" data-lb="1" aria-label="Next photo"><svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 6h23M18 1l5 5-5 5"/></svg></button></div>
+    <button type="button" data-lb="0" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="m1 1 16 16M17 1 1 17"/></svg></button></div>
+  <img id="lbI" alt="">
+</dialog>
+
+<script>
+{
+/* ------------------------------------------------------------------
+   BEÁLLÍTÁSOK
+   SLIDES: a borító öt képe (fekvő, álló, projekt, telefonon a kivágás vízszintes helye), 6 mp-enként vált.
+   CLIPS: a b-roll videók: [fájlnév a mitisol/video mappában, leírás angolul, leírás spanyolul].
+   Mindegyikhez tartozik egy azonos nevű .webp állókép. Ha a lista üres, a videós rész rejtve marad.
+   NINE: a vélemények melletti kilenc-kilenc kép.
+------------------------------------------------------------------- */
+const SLIDES = [['ds-12','ds-19','ds'], ['ph-19','ph-14','ph','78%'], ['sh-12','sh-11','sh','72%'], ['ep-24','ep-15','ep','80%'], ['ph-15','ph-06','ph']];
+const CLIPS = [
+  ['clip-01', 'A hotel pool seen from under an umbrella moving in the breeze', 'La piscina de un hotel vista desde una sombrilla que se mueve con la brisa'],
+  ['clip-03', 'A chef plates a dish', 'Una chef emplata un plato'],
+  ['clip-02', 'A guest opens the curtains onto snow-capped mountains', 'Una huésped abre las cortinas hacia las montañas nevadas'],
+];
+const NINE = {ds:[9,6,35,29,13,14,34,22,28], az:[18,20,14,8,13,21,7,9,1], cabin:[1,6,16,10,7,17,9,12,2]};
+
+/* n: a képek sorrendje, land: a fekvő képek sorszámai, cover: [fekvő, álló] */
+const seq = n => Array.from({length:n}, (_, i) => i + 1);
+const P = {
+  ph:{slug:'park-hyatt-mendoza', title:'Park Hyatt Mendoza', place:'Mendoza, Argentina', cover:['ph-15','ph-03'], n:seq(35), land:[15,19]},
+  ds:{slug:'destino-sur', title:'Destino Sur Hotel & Spa', place:'El Chaltén, Argentina', cover:['ds-38','ds-21'], n:[12,27,10,7,23,17,37,33,36,4,2,18,22,1,3,5,6,8,9,11,13,14,15,16,19,20,21,24,25,26,28,29,30,31,32,34,35,38,39], land:[6,8,10,12,26,38,39], quote:1},
+  sh:{slug:'sheraton-bariloche', title:'Sheraton Bariloche', place:'Bariloche, Argentina', cover:['sh-27','sh-01'], n:[1,3,5,9,10,11,12,14,15,16,17,18,19,20,21,22,23,25,28,29,30,31,33,35,36,37,39,41,42,45,46,47,7], land:[7,12,15,23,33]},
+  ep:{slug:'el-pilar', title:'Hostería El Pilar', place:'El Chaltén, Argentina', cover:['ep-24','ep-13'], n:[9,24,13,4,19,17,10,16,5,2,11,23,1,3,6,7,8,12,14,15,18,20,21,22], land:[2,3,4,5,6,7,8,9,11,12,14,17,18,19,20,21,22,23,24]}
+};
+const KEYS = Object.keys(P);
+
+const EN = {
+  pause:'Pause slideshow', play:'Play slideshow', cp:'Pause clips', cq:'Play clips', photo:'{t}, photo {i} of {n}',
+  'ph.i':'A pool garden, a spa and a grill that runs on fire.',
+  'ph.b':'Park Hyatt is a grand hotel in the heart of Mendoza. They needed images of the stay itself: the pool and its garden, the spa, the rooms facing the Andes, and Grill Q, seen through the eyes of someone who is staying there.',
+  'ph.a':'Grill Q was the main request, so we followed the food all the way from the open fire to the finished table. We worked to the hotel\'s marketing guide from the framing to the final edit, so the images sit naturally next to Park Hyatt\'s own. Over two nights, we photographed the pool, the spa and the rooms the way a guest would use them.',
+  'ds.i':'A mountain hotel, seen from the bed, the bar and the sauna.',
+  'ds.b':'Destino Sur already had photos of its empty spaces. The priority was human presence: guests enjoying the rooms, the pool and the spa, dinner in the restaurant and drinks at the bar.',
+  'ds.a':'We moved through the hotel the way guests do. We opened the curtains onto the mountains, had coffee in bed, sat in the sauna, stayed late over dinner and finished with a game of backgammon. Every scene uses the hotel\'s own rooms, robes and plates.',
+  'sh.i':'Two nights with the lake in the window.',
+  'sh.b':'Sheraton Bariloche is a classic hotel on the shore of Lake Nahuel Huapi. The brief was the guest experience: mornings in a lake-view room, the hot tubs on the roof, the heated pool and the spa, and dinner and drinks downstairs.',
+  'sh.a':'We kept the lake in the frame wherever we could: behind a cup of tea, over the edge of the hot tub, through the restaurant windows. Indoors we kept the light low and warm, close to how the bar and the spa feel in person.',
+  'ep.i':'A family lodge at the foot of the peaks.',
+  'ep.b':'El Pilar is a family-run mountain lodge just outside El Chaltén. The images had to carry the real atmosphere of the place: the warm wooden interiors, the stoves, the garden and the mountains around it.',
+  'ep.a':'We stayed for the first days of the new season. We photographed the house in daylight and again at dusk, with the lamps on and the mountains going blue behind it. Inside, we let the wood, the fire and the books set the tone.',
+};
+const ES = {
+  pause:'Pausar imágenes', play:'Reproducir imágenes', cp:'Pausar videos', cq:'Reproducir videos', photo:'{t}, foto {i} de {n}',
+  'ph.i':'Una pileta entre jardines, un spa y una parrilla a fuego vivo.',
+  'ph.b':'Park Hyatt es un gran hotel en el corazón de Mendoza. Necesitaban imágenes de la estadía en sí: la pileta y su jardín, el spa, las habitaciones con vista a los Andes y Grill Q, con la mirada de quien se aloja ahí.',
+  'ph.a':'Grill Q era el pedido principal, por eso seguimos la comida desde el fuego hasta la mesa servida. Trabajamos con la guía de marketing del hotel desde el encuadre hasta la edición final, así las imágenes conviven con naturalidad con las propias de Park Hyatt. En dos noches fotografiamos la pileta, el spa y las habitaciones tal como los usa un huésped.',
+  'ds.i':'Un hotel de montaña, visto desde la cama, el bar y el sauna.',
+  'ds.b':'Destino Sur ya tenía fotos de sus espacios vacíos. La prioridad era la presencia humana: huéspedes disfrutando de las habitaciones, la pileta y el spa, la cena en el restaurante y los tragos en el bar.',
+  'ds.a':'Recorrimos el hotel como lo hace un huésped. Abrimos las cortinas hacia las montañas, tomamos café en la cama, pasamos por el sauna, nos quedamos hasta tarde en la cena y terminamos con una partida de backgammon. Cada escena usa las habitaciones, las batas y la vajilla del propio hotel.',
+  'sh.i':'Dos noches con el lago en la ventana.',
+  'sh.b':'Sheraton Bariloche es un hotel clásico a orillas del lago Nahuel Huapi. El pedido era la experiencia del huésped: mañanas en una habitación con vista al lago, los jacuzzis de la terraza, la pileta climatizada y el spa, y la cena y los tragos en la planta baja.',
+  'sh.a':'Buscamos que el lago estuviera en el cuadro siempre que se pudiera: detrás de una taza de té, sobre el borde del jacuzzi, a través de las ventanas del restaurante. Adentro mantuvimos una luz baja y cálida, cercana a lo que se siente en el bar y en el spa.',
+  'ep.i':'Una hostería familiar al pie de los cerros.',
+  'ep.b':'El Pilar es una hostería familiar de montaña a las afueras de El Chaltén. Las imágenes tenían que transmitir la atmósfera real del lugar: los interiores cálidos de madera, las salamandras, el jardín y las montañas alrededor.',
+  'ep.a':'Nos alojamos en los primeros días de la nueva temporada. Fotografiamos la casa de día y otra vez al anochecer, con las lámparas encendidas y las montañas volviéndose azules detrás. Adentro dejamos que la madera, el fuego y los libros marcaran el tono.',
+  skip:'Ir al contenido', n1:'Proyectos', n2:'Servicios', n3:'Nosotros', n4:'Contacto', menu:'Menú', close:'Cerrar',
+  'v.l':'Fotografía para hoteles', 'v.c':'Ver trabajos', 'v.r':'Trabajemos juntos',
+  h1:'Su lugar,', h1b:'tal como se siente.', sub:'Fotografía y b-roll con atmósfera para hoteles y lodges, hechos por dos personas que se alojan como huéspedes.',
+  'w.h':'Proyectos seleccionados', 's.h':'Qué hacemos', get:'Qué reciben', fit:'Ideal para',
+  's.1':'Fotografía lifestyle', 's.1p':'Una biblioteca completa de la estadía: las habitaciones en uso, el spa, la gastronomía, los espacios donde los huéspedes pasan la noche, los detalles y el edificio en su paisaje. En las fotos aparecemos nosotros, así no hace falta contratar modelos.',
+  's.1a':'Una lista de tomas que armamos juntos antes de llegar', 's.1b':'Versiones horizontales y verticales de las escenas principales', 's.1c':'Luz natural y una edición coherente', 's.1d':'La galería terminada dentro de las dos semanas',
+  's.1f':'Hoteles cuyas fotos muestran habitaciones vacías o un lugar que cambió desde la última sesión, que preparan una campaña de temporada en redes sociales o que simplemente quieren mantenerse al día y llegar a más personas. Las imágenes quedan listas para su web, las plataformas de reserva y las redes.', ask1:'Consultar por una sesión',
+  's.2':'B-roll con atmósfera', 's.2p':'Clips cortos y tranquilos: el vapor de una taza, cortinas con viento, la luz recorriendo una habitación. Van en bucle en la portada de una web, entre las fotos de una página de reservas o entre las tomas de un reel.',
+  's.2a':'Clips filmados durante la misma estadía que las fotos', 's.2b':'Colores que combinan con sus imágenes', 's.2c':'Verticales u horizontales, según lo que necesiten', 's.2f':'Una web que abre con movimiento y redes que siempre necesitan algo nuevo.', ask2:'Consultar por b-roll',
+  's.3':'Videos editados', 's.3p':'Piezas terminadas, con edición y color: un reel de 15 a 30 segundos o un video más largo, de 60 a 90 segundos, que acompaña a un huésped durante un día en su lugar.',
+  's.3a':'Un video terminado, listo para publicar', 's.3b':'Material de su propia propiedad, filmado en el lugar', 's.3c':'Un formato pensado para su web o sus redes', 's.3f':'Abrir la temporada, presentar un restaurante o mostrar un espacio recién renovado.', ask3:'Consultar por un video',
+  's.4':'Revisión de su web', 's.4p':'Réka es diseñadora sénior de producto. Recorre su sitio web y el proceso de reserva como lo haría un huésped, en el celular y en la computadora, y les muestra qué está frenando las reservas.',
+  's.4a':'Un informe escrito, con los problemas más importantes primero', 's.4b':'Recomendaciones ordenadas por esfuerzo, de las mejoras rápidas a los cambios más grandes', 's.4c':'Se hace a distancia, con una sesión o por separado', 's.4f':'Hoteles con muchas visitas en su web y pocas reservas directas.', 's.4l':'Réka en LinkedIn', ask4:'Consultar por una revisión',
+  's.q':'Cada proyecto se planifica y se cotiza para su propiedad.', 's.b':'Escríbannos',
+  'f.h':'Clips seleccionados', 'r.h':'De nuestros anfitriones',
+  'r.1':'“Réka y Dávid fueron una de las mejores colaboraciones que hemos tenido en el hotel.', 'r.1p':'Profesionales, atentos, lograron entender a la perfección lo que estábamos necesitando. Las imágenes que nos brindaron fueron realmente excelentes. Sin lugar a dudas los volveríamos a recibir y los recomendamos.”', 'r.1b':'Comunicación',
+  'r.2':'“Trabajar con Réka y Dávid fue increíblemente fácil.', 'r.2p':'Fueron muy amables y respetuosos con nuestro espacio, ¡y nos encantan las fotos finales! Supieron exactamente cómo trabajar con la luz natural y captaron la verdadera esencia de nuestro pequeño lugar en el bosque. Se nota tanto la calidad de su trabajo como el cuidado que pusieron en todo lo que entregaron. Estamos muy contentos con el resultado y los recomendaríamos sin dudarlo.”', 'r.az':'Anfitriona', 'r.2b':'Anfitrión',
+  'r.3':'“El servicio de fotografía que realizaron para nuestras cabañas y apartamentos fue absolutamente espectacular, trabajando con total autonomía, profesionalismo y gran eficiencia.', 'r.3p':'Se nota que Réka y Dávid tienen amplia experiencia en el rubro, ya que el resultado final no decepcionó en lo más mínimo. ¡Recomiendo su trabajo de todo corazón a cualquiera que quiera elevar la presentación de su propiedad!”',
+  'b.h':'Réka y Dávid,', 'b.h2':'huéspedes con cámara.', 'b.1':'No somos influencers. Somos una pareja húngara que nota la luz, la textura y los pequeños detalles, y a la que le cuesta apagar esa mirada.',
+  'b.2':'Dávid lleva más de 20 años como fotógrafo y director de arte, hace poco para el programa espacial húngaro. Réka es diseñadora sénior de producto, así que piensa dónde va a terminar cada foto: la portada de su web, la tercera imagen en una página de reservas, la pantalla de un celular.',
+  'b.3':'En el lugar trabajamos con calma y con luz natural, y no hace falta que nos atiendan.',
+  'q.h':'Bueno saberlo',
+  'q.1':'¿Cómo es el proceso?', 'q.1a':'Empieza con una conversación sobre el lugar, sus huéspedes y la sensación que deben transmitir las fotos, seguida de una propuesta. Una vez acordada, Mitisol prepara una lista de tomas y un horario aproximado según la luz, las horas pico y los demás huéspedes. La galería terminada llega por un link de Google Drive dentro de las dos semanas de la sesión.',
+  'q.2':'¿Qué aporta el hotel?', 'q.2a':'Una habitación para los dos fotógrafos durante la sesión, acceso a los espacios de la lista de tomas y un aviso de las horas pico.',
+  'q.3':'¿Cómo se pueden usar las fotos?', 'q.3a':'En la web del hotel, las plataformas de reserva y las redes sociales, sin límite de tiempo. La publicidad paga, los impresos y el uso exclusivo se acuerdan aparte. Los derechos de autor quedan en manos de Mitisol, y algunas imágenes pueden aparecer en su portfolio, siempre con crédito al hotel.',
+  'q.4':'¿Un grupo hotelero puede usar su propio contrato de licencia?', 'q.4a':'Sí. Tiene que llegar antes de la sesión. Si hace falta, un anexo breve detalla las imágenes y sus usos, para que ambas partes sepan qué está incluido.',
+  'q.5':'¿Cuándo se paga?', 'q.5a':'Después de la entrega. El precio se acuerda antes de la sesión y se paga cuando la galería ya llegó.',
+  'q.6':'¿Se incluyen tomas con dron?', 'q.6a':'No. Todo se fotografía desde donde estaría parado un huésped.',
+  'j.b':'El pedido', 'j.a':'Nuestro enfoque', 'j.p':'Proyecto anterior', 'j.n':'Siguiente proyecto',
+  'c.h':'Cuéntennos sobre su propiedad', 'c.p':'Escríbannos directamente o dejen los datos acá. Solemos responder en un día, en español, inglés o húngaro.', 'c.1':'Su nombre', 'c.2':'Alojamiento y ubicación', 'c.3':'Fechas posibles', 'c.4':'¿Qué necesitan?', 'c.4n':'Todavía no sabemos', 'c.5':'Su mensaje', 'c.s':'Enviar consulta', 'c.n':'Abre su app de email con los datos completados.',
+  'a.ds':'Una huésped en bata blanca abre las cortinas y ve las montañas nevadas', 'a.us':'Réka y Dávid al amanecer, con globos aerostáticos detrás'
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$('[data-t]').forEach(e => EN[e.dataset.t] ??= e.textContent);
+$$('[data-a]').forEach(e => EN[e.dataset.a] = e.alt);
+let lang = 'en', cur = null;
+const t = (k, v = {}) => ((lang === 'es' && ES[k]) || EN[k] || '').replace(/\{(\w)\}/g, (_, x) => v[x]);
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function setLang(l){
+  lang = l === 'es' ? 'es' : 'en';
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  $$('[data-a]').forEach(e => e.alt = t(e.dataset.a));
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  labels();
+  if (cur) project(cur);
+}
+$$('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); try { localStorage.setItem('rdh_lang', lang); } catch {} });
+
+/* képek */
+const set = (n, ws) => ws.map(w => `mitisol/img/${n}-${w}.webp ${w}w`).join(', ');
+const pic = ([l, p, , x = '50%']) => `<source media="(max-aspect-ratio:1/1)" srcset="${set(p, [480, 800, 1200])}" sizes="100vw"><img src="mitisol/img/${l}-1440.webp" srcset="${set(l, [960, 1440, 2000])}" sizes="100vw" width="2000" height="1333" alt="" style="--x:${x}">`;
+
+/* borító: a következő kép csak akkor töltődik le, amikor sor kerül rá */
+const box = $('#slides'); let si = 0, run = !calm && !navigator.connection?.saveData, timer;
+async function slide(){
+  const n = (si + 1) % SLIDES.length; let el = box.children[n];
+  if (!el) { el = document.createElement('picture'); el.innerHTML = pic(SLIDES[n]); box.append(el); }
+  try { await el.querySelector('img').decode(); } catch { return next(); }
+  if (!run) return;
+  box.children[si].classList.remove('on'); el.classList.add('on'); si = n;
+  const p = P[SLIDES[n][2]], a = $('#slideLink'); a.textContent = p.title; a.href = '#work/' + p.slug;
+  next();
+}
+function next(){ clearTimeout(timer); if (run) timer = setTimeout(() => document.hidden || cur ? next() : slide(), 6000); }
+$('#pause').onclick = () => { run = !run; labels(); next(); };
+addEventListener('load', next);
+
+/* videók: csak akkor töltenek be, amikor a képernyőre érnek */
+let roll = run;
+$('#film').hidden = !CLIPS.length;
+$('#clips').style.cssText = `--c:${CLIPS.length};--cm:${CLIPS.length % 2 ? CLIPS.length : 2}`;
+$('#clips').innerHTML = CLIPS.map(([f]) => `<figure><video muted loop playsinline preload="none" data-poster="mitisol/video/${f}.webp" data-src="mitisol/video/${f}.mp4"></video></figure>`).join('');
+const vids = $$('#clips video');
+const go = v => { if (v.on && roll) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); };
+const eye = new IntersectionObserver(es => es.forEach(e => { e.target.on = e.isIntersecting; go(e.target); }), {threshold:.3});
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; near.unobserve(e.target); } }), {rootMargin:'600px'});
+vids.forEach(v => { eye.observe(v); near.observe(v); });
+$('#clipCtl').hidden = !vids.length;
+$('#toggle').onclick = () => { roll = !roll; vids.forEach(go); labels(); };
+
+function labels(){
+  $('#pause').innerHTML = `<svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="${run ? 'M0 0h2.4v12H0zM7.6 0H10v12H7.6z' : 'M0 0l10 6-10 6z'}"/></svg>`;
+  $('#pause').setAttribute('aria-label', t(run ? 'pause' : 'play'));
+  $('#toggle').textContent = t(roll ? 'cp' : 'cq');
+  vids.forEach((v, i) => v.setAttribute('aria-label', CLIPS[i][lang === 'es' ? 2 : 1]));
+}
+
+/* vélemények */
+const two = n => String(n).padStart(2, '0');
+$$('[data-nine]').forEach(d => d.innerHTML = NINE[d.dataset.nine].map(n => `<img src="mitisol/mini/${d.dataset.nine}-${two(n)}.webp" width="360" height="360" loading="lazy" decoding="async" alt="">`).join(''));
+const tm = $('#tm'), N = tm.children.length, step = () => tm.clientWidth + 64, at = () => tm.clientWidth ? Math.min(N - 1, Math.round(tm.scrollLeft / step())) : 0;
+$$('[data-tm]').forEach(b => b.onclick = () => tm.scrollTo({left:((at() + +b.dataset.tm + N) % N) * step(), behavior:calm ? 'auto' : 'smooth'}));
+const fit = () => { $('#tmN').textContent = `${at() + 1} / ${N}`; tm.style.height = innerWidth > 900 ? '' : tm.children[at()].offsetHeight + 'px'; };
+tm.addEventListener('scroll', fit, {passive:true}); new ResizeObserver(fit).observe(tm.children[0]);
+
+/* Projektgaléria: minden sor teljes és egyforma széles.
+   Gépen 3 vagy 4 álló, illetve 2 fekvő kép egy sorban; telefonon 2 álló vagy 1 fekvő. */
+const phone = matchMedia('(max-width:700px)');
+const inside = (few, many) => { const o = [], f = [...few]; many.forEach((r, i) => { o.push(r); while (f.length && (few.length - f.length + .5) * many.length / few.length <= i + 1) o.push(f.shift()); }); return [...o, ...f]; };
+function rows(p){
+  const L = p.n.filter(n => p.land.includes(n)), V = p.n.filter(n => !p.land.includes(n)), cut = (a, s) => { const o = []; let i = 0; s.forEach(k => { o.push(a.slice(i, i + k)); i += k; }); return o; };
+  const fill = (n, k) => Array(Math.max(0, n)).fill(k), v = V.length, l = L.length;
+  const sv = phone.matches ? (v % 2 && v > 2 ? [...fill((v - 3) / 2, 2), 3] : fill(v / 2, 2))
+    : v % 3 === 0 ? fill(v / 3, 3) : v > 7 ? inside(v % 3 === 1 ? [4] : [4, 4], fill((v - (v % 3 === 1 ? 4 : 8)) / 3, 3)) : v === 5 ? [3, 2] : [v];
+  const sl = phone.matches ? fill(l, 1) : l % 2 ? [...fill((l - 1) / 2, 2), 1] : fill(l / 2, 2);
+  const A = cut(V, sv), B = cut(L, sl);
+  return A.length >= B.length ? inside(B, A) : inside(A, B);
+}
+let order = [];
+function project(k){
+  const p = P[k], i = KEYS.indexOf(k), R = rows(p); order = R.flat(); let c = 0;
+  $('#jP').innerHTML = `<picture>${pic(p.cover)}</picture>`;
+  $('#jT').textContent = p.title; $('#jI').textContent = t(k + '.i'); $('#jL').textContent = p.place;
+  $('#jB').textContent = t(k + '.b'); $('#jA').textContent = t(k + '.a');
+  $('#jG').innerHTML = R.map(r => `<div style="--n:${r.length}">` + r.map(n => {
+    const l = p.land.includes(n), f = `mitisol/thumb/${k}-${two(n)}`, w = phone.matches ? Math.round(92 / r.length) + 'vw' : `min(${Math.round(94 / r.length)}vw, ${Math.round(1240 / r.length)}px)`;
+    return `<a href="images/${k}-${two(n)}.jpg" data-i="${c++}"><img src="${f}-s.webp" srcset="${f}-s.webp ${l ? 720 : 480}w, ${f}-m.webp ${l ? 1280 : 800}w${r.length < 2 && !phone.matches ? `, mitisol/img/${k}-${two(n)}-2000.webp 2000w` : ''}" sizes="${w}" width="${l ? 3 : 2}" height="${l ? 2 : 3}" loading="lazy" decoding="async" alt="${esc(t('photo', {t:p.title, i:c, n:p.n.length}))}"></a>`; }).join('') + '</div>').join('');
+  $('#jQ').hidden = !p.quote;
+  if (p.quote) { $('#jQt').textContent = t('r.1') + ' ' + t('r.1p'); $('#jQb').textContent = 'Sol, ' + t('r.1b'); }
+  [['#jPrev', KEYS.at(i - 1)], ['#jNext', KEYS[(i + 1) % KEYS.length]]].forEach(([s, q]) => { $(s).href = '#work/' + P[q].slug; $(s).lastElementChild.textContent = P[q].title; });
+}
+phone.addEventListener('change', () => cur && project(cur));
+
+/* oldalváltás, a régi linkekkel (#work/..., #packages) */
+const base = document.title;
+function route(first){
+  let h = decodeURIComponent(location.hash.slice(1)); if (h === 'packages') h = 'services';
+  const k = KEYS.find(k => 'work/' + P[k].slug === h), was = cur; cur = k || null;
+  $('#project').hidden = !k; $('#home').hidden = !!k;
+  document.title = k ? P[k].title + ', Mitisol' : base;
+  if (k) { project(k); scrollTo({top:0, behavior:'instant'}); if (first !== true) $('#jT').focus({preventScroll:true}); }
+  else if (was || first === true) { const e = h && document.getElementById(h); if (e) e.scrollIntoView({behavior:'instant'}); else if (was) scrollTo({top:0, behavior:'instant'}); }
+}
+addEventListener('hashchange', route);
+/* a kapcsolat minden oldalon ott van, ezért a projektoldalról sem ugrunk el */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#contact"]'); if (a) { e.preventDefault(); if (a.dataset.need) $('#f-need').value = a.dataset.need; $('#contact').scrollIntoView(); }
+  if (e.target.closest('#nav a') && $('#nav').matches(':popover-open')) $('#nav').hidePopover();
+});
+
+/* nagyított kép */
+const lb = $('#lb'), img = $('#lbI'); let li = 0;
+const big = n => `images/${cur}-${two(n)}.jpg`;
+function show(i){
+  const M = order.length; li = (i + M) % M;
+  img.src = big(order[li]); img.alt = t('photo', {t:P[cur].title, i:li + 1, n:M}); $('#lbN').textContent = `${li + 1} / ${M}`;
+  new Image().src = big(order[(li + 1) % M]);
+}
+$('#jG').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); show(+a.dataset.i); lb.showModal(); });
+$$('[data-lb]').forEach(b => b.onclick = () => +b.dataset.lb ? show(li + +b.dataset.lb) : lb.close());
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(li - 1); if (e.key === 'ArrowRight') show(li + 1); });
+lb.addEventListener('close', () => { img.removeAttribute('src'); $(`#jG [data-i="${li}"]`)?.focus(); });
+let x0 = null;
+img.addEventListener('touchstart', e => x0 = e.touches.length === 1 ? e.touches[0].clientX : null, {passive:true});
+img.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 48) show(li + (d < 0 ? 1 : -1)); x0 = null; });
+
+/* űrlap: megnyitja a levelezőt kitöltve */
+$('#inq').addEventListener('submit', e => {
+  e.preventDefault(); const v = n => e.target.elements[n].value.trim();
+  location.href = 'mailto:studiomitisol@gmail.com?subject=' + encodeURIComponent('Photography inquiry: ' + v('place')) + '&body=' + encodeURIComponent(
+    ['Name: ' + v('name'), 'Property: ' + v('place'), 'Dates: ' + v('dates'), 'Looking for: ' + v('need'), '', v('msg')].join('\n'));
+});
+
+/* nyelv: ?lang=es a linkben, aztán a korábbi választás, aztán a böngésző nyelve */
+let start = new URLSearchParams(location.search).get('lang');
+if (!start) try { start = localStorage.getItem('rdh_lang'); } catch {}
+setLang(start || ((navigator.language || '').startsWith('es') ? 'es' : 'en'));
+route(true);
+}
+</script>
+</body>
+</html>
